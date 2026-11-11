@@ -235,7 +235,7 @@ export default function Home() {
               logoSrc="/CT.png"
               logoAlt="California Institute of Technology"
               title="California Institute of Technology"
-              subtitle="B.S. in Computer Science, Minor in Robotics"
+              subtitle="B.S., Computer Science"
             />
 
             <Item
