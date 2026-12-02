@@ -244,17 +244,7 @@ export default function Home() {
               logoAlt="Bridgewater-Raritan High School"
               title="Bridgewater-Raritan High School"
               subtitle="High School Diploma"
-              expanded={expandedItems.has('edu-2')}
-              onToggle={() => toggleItem('edu-2')}
-            >
-              <p className={styles.itemDescription}>
-                Grade: Salutatorian
-                <br /><br />
-                Activities and societies: Boys&apos; Varsity Volleyball, DECA, Key Club
-                <br /><br />
-                Calculus III, Differential Equations, Linear Algebra, AP Calculus BC, AP Physics C, AP Chemistry, AP Biology, AP Computer Science A, Data Structures (Rutgers University)
-              </p>
-            </Item>
+            />
           </div>
         </section>
 
