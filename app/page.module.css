@@ -6,7 +6,7 @@
 }
 
 .container {
-  max-width: 800px;
+  max-width: 640px;
   margin-left: auto;
   margin-right: auto;
   display: flex;
@@ -28,23 +28,21 @@
 }
 
 .themeToggle {
-  width: 42px;
-  height: 42px;
   flex-shrink: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background-color: var(--background);
-  color: var(--foreground);
+  border: 0;
+  padding: 0;
+  /* The headline's capitals start 16.7px below its line top; the moon's own
+     drawing starts 1.5px inside its box. This lines the two tops up. */
+  margin-top: 15.2px;
+  background: none;
+  color: var(--muted);
   cursor: pointer;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .themeToggle:hover {
-  border-color: var(--border);
+  color: var(--foreground);
 }
 
 .themeToggle:focus-visible {
@@ -55,6 +53,11 @@
 .themeToggleIcon {
   width: 18px;
   height: 18px;
+}
+
+/* The sun's rays reach 0.75px higher in its box than the moon does. */
+.themeToggleIcon.lightOnly {
+  margin-top: 0.75px;
 }
 
 /* Theme-dependent content: render both variants, let CSS pick one, so nothing
@@ -100,7 +103,7 @@
 .heroSocials {
   margin: 24px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
 }
 

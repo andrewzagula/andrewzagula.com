@@ -115,8 +115,17 @@ export default function Home() {
 
           <div className={styles.entryList}>
             <Entry
+              title="Member of Technical Staff, Frist"
+              date="Jan 2026 – Present"
+              description="RL environments and evaluations"
+              links={[
+                { label: 'Website', href: 'https://frist.ai' },
+              ]}
+            />
+
+            <Entry
               title="Software Engineer Intern, FinalDose"
-              date="Aug 2026 - Oct 2026"
+              date="Aug – Oct 2026"
               description="Programmable cancer elimination (YC P26)"
               links={[
                 { label: 'Website', href: 'https://www.finaldose.ai/' },
@@ -125,7 +134,7 @@ export default function Home() {
 
             <Entry
               title="Software Engineer Intern, Terranox AI"
-              date="Jun 2026 - Aug 2026"
+              date="Jun – Aug 2026"
               description="AI-powered uranium discovery (YC W26)"
               links={[
                 { label: 'Website', href: 'https://terranox.ai/' },
@@ -134,7 +143,7 @@ export default function Home() {
 
             <Entry
               title="Student Researcher, University of California, Berkeley"
-              date="Jul 2024 - Dec 2025"
+              date="Jul 2024 – Dec 2025"
               description="LLM jailbreaking (first-author NeurIPS 2025 Lock-LLM)"
               links={[
                 { label: 'arXiv', href: 'https://arxiv.org/abs/2511.02376' },
@@ -143,7 +152,7 @@ export default function Home() {
 
             <Entry
               title="Research Intern, Boston University"
-              date="Jun 2025 - Aug 2025"
+              date="Jun – Aug 2025"
               description="VLM benchmarking (co-author CVPR 2026)"
               links={[
                 { label: 'arXiv', href: 'https://arxiv.org/abs/2512.10932' },
@@ -158,11 +167,13 @@ export default function Home() {
           <div className={styles.entryList}>
             <Entry
               title="California Institute of Technology"
+              date="On leave"
               description="B.S., Computer Science"
             />
 
             <Entry
               title="Bridgewater-Raritan High School"
+              date="2026"
               description="High School Diploma"
             />
           </div>
@@ -174,12 +185,13 @@ export default function Home() {
           <div className={styles.entryList}>
             <Entry
               title="2x USA Mathematical Olympiad Qualifier"
+              date="2025–26"
               description="139.5 AMC 12, 13 AIME"
             />
 
-            <Entry title="5x AIME Qualifier" />
+            <Entry title="5x AIME Qualifier" date="2022–26" />
 
-            <Entry title="USA Computing Olympiad Gold" />
+            <Entry title="USA Computing Olympiad Gold" date="2023" />
           </div>
         </section>
 
@@ -191,6 +203,7 @@ export default function Home() {
               <Entry
                 key={project.title}
                 title={project.title}
+                date={project.date}
                 description={project.description}
                 links={project.links}
               />

@@ -6,7 +6,6 @@
   --background: #ffffff;
   --foreground: #111827;
   --muted: #4b5563;
-  --border: #e5e7eb;
   --link: #2563eb;
   --link-hover: #1d4ed8;
   color-scheme: light;
@@ -16,7 +15,6 @@
   --background: #0f1218;
   --foreground: #f8fafc;
   --muted: #cbd5e1;
-  --border: #334155;
   --link: #7dd3fc;
   --link-hover: #bae6fd;
   color-scheme: dark;
