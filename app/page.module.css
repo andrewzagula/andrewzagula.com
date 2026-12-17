@@ -276,3 +276,77 @@
   }
 
 }
+
+/* Page-load fade-in: every block rises into place, top to bottom, while the
+   headline types. It's pure CSS, so it starts on the very first paint (no
+   flash of content that then disappears), runs even if the scripts never
+   load, and hydration reuses the same elements, so it never replays.
+   Only opacity and transform change, so nothing shifts the layout. */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* "backwards" holds the hidden state through each block's delay; once it
+   finishes, the block's normal styles take over. */
+.themeToggle,
+.heroSocials,
+.sectionTitleLarge,
+.entryList > * {
+  animation: fadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  /* Sections start 300ms apart and entries within one 50ms apart, which
+     leaves a short beat at each section break. The first screen settles in
+     about a second, around when the headline finishes typing. */
+  animation-delay: calc(250ms + var(--reveal-section, 0) * 300ms + var(--reveal-entry, 0) * 50ms);
+}
+
+.themeToggle {
+  animation-delay: 100ms;
+}
+
+.heroSocials {
+  animation-delay: 180ms;
+}
+
+/* Position of each section after the hero (Experience is 0). */
+.container > :nth-child(3) { --reveal-section: 1; }
+.container > :nth-child(4) { --reveal-section: 2; }
+.container > :nth-child(5) { --reveal-section: 3; }
+
+/* Position of each entry within its section, after the heading. Entries past
+   the sixth share its delay, so a longer list never drags the cascade out. */
+.entryList > :nth-child(1) { --reveal-entry: 1; }
+.entryList > :nth-child(2) { --reveal-entry: 2; }
+.entryList > :nth-child(3) { --reveal-entry: 3; }
+.entryList > :nth-child(4) { --reveal-entry: 4; }
+.entryList > :nth-child(5) { --reveal-entry: 5; }
+.entryList > :nth-child(n + 6) { --reveal-entry: 6; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Fade in place, without the rise. */
+  .themeToggle,
+  .heroSocials,
+  .sectionTitleLarge,
+  .entryList > * {
+    animation-name: fadeIn;
+  }
+
+  /* Show the finished headline at once instead of typing it out. The typed
+     copy stays in place, just invisible, so screen readers still read the
+     headline (the placeholder is hidden from them). */
+  .heroTitlePlaceholder {
+    visibility: visible;
+  }
+
+  .heroTitle > :not(.heroTitlePlaceholder) {
+    opacity: 0;
+  }
+}
