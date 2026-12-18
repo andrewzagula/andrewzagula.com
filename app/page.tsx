@@ -144,7 +144,8 @@ export default function Home() {
             <Entry
               title="Student Researcher, University of California, Berkeley"
               date="Jul 2024 – Dec 2025"
-              description="LLM jailbreaking (first-author NeurIPS 2025 Lock-LLM)"
+              // \u2011 is a non-breaking hyphen, so "Lock-LLM" never splits across lines.
+              description={'LLM jailbreaking (first-author NeurIPS 2025 Lock\u2011LLM)'}
               links={[
                 { label: 'arXiv', href: 'https://arxiv.org/abs/2511.02376' },
               ]}

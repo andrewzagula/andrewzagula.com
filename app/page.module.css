@@ -6,13 +6,18 @@
 }
 
 .container {
+  /* The side margin grows smoothly from 24px on phones (480px wide and
+     under) to 48px at 640px and wider, and the top and bottom are always
+     twice that. Changing gradually instead of in steps keeps the text
+     column from jumping wider as the window gets narrower. */
+  --gutter: clamp(24px, 15vw - 48px, 48px);
   max-width: 640px;
   margin-left: auto;
   margin-right: auto;
   display: flex;
   flex-direction: column;
   gap: 48px;
-  padding: 6rem 3rem;
+  padding: calc(var(--gutter) * 2) var(--gutter);
 }
 
 .heroSection {
@@ -248,14 +253,10 @@
   margin: 0;
 }
 
-@media (max-width: 640px) {
-  .container {
-    padding-left: 32px;
-    padding-right: 32px;
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-
+/* Stack every entry's date and links under its text once the longest row
+   (the Berkeley title and its dates, about 553px) would run out of room
+   side by side, a little early to leave space for a desktop scrollbar. */
+@media (max-width: 680px) {
   .heroHeader {
     gap: 16px;
   }
@@ -265,16 +266,6 @@
     flex-direction: column;
     gap: 2px;
   }
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding-left: 24px;
-    padding-right: 24px;
-    padding-top: 48px;
-    padding-bottom: 48px;
-  }
-
 }
 
 /* Page-load fade-in: every block rises into place, top to bottom, while the
