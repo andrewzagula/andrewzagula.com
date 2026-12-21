@@ -27,7 +27,7 @@ export const projects: Project[] = [
   {
     title: 'Alumhub',
     date: '2025',
-    description: 'Student-alumni social networking platform',
+    description: 'Student-alumni networking platform',
     links: [
       { label: 'Website', href: 'https://thealumhub.com' },
     ],
