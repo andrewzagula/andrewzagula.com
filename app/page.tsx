@@ -11,9 +11,9 @@ type Theme = 'light' | 'dark';
 
 const socialLinks = [
   { label: 'Email', href: 'mailto:andrewzagula800@gmail.com' },
-  { label: 'Resume', href: '/resume.pdf' },
   { label: 'GitHub', href: 'https://github.com/andrewzagula' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/andrewzagula/' },
+  { label: 'X', href: 'https://x.com/andrewzagula' },
 ];
 
 export default function Home() {
