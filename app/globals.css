@@ -29,3 +29,39 @@ body {
   min-height: 100vh;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+/* Theme change: the new colors spread out from the toggle in a soft-edged
+   circle. The browser freezes a picture of the old page and lays the live,
+   already recolored page over it; the mask below uncovers that top layer.
+   toggleTheme in page.tsx starts it and sets the --theme-reveal-* values. */
+@keyframes themeReveal {
+  from {
+    mask-size: 0 0;
+    mask-position: var(--theme-reveal-x) var(--theme-reveal-y);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  /* The mask is solid out to 70% of its radius, then fades. Sizing it so the
+     solid part reaches the farthest corner leaves the whole page uncovered. */
+  --size: calc(var(--theme-reveal-radius) * 2 / 0.7);
+  mask-image: radial-gradient(circle closest-side, #000 70%, transparent);
+  mask-repeat: no-repeat;
+  mask-size: var(--size) var(--size);
+  mask-position:
+    calc(var(--theme-reveal-x) - var(--size) / 2)
+    calc(var(--theme-reveal-y) - var(--size) / 2);
+  animation: themeReveal 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Switch colors at once under the mask, instead of cross-fading as well. */
+:root:active-view-transition,
+:root:active-view-transition * {
+  transition: none;
+}

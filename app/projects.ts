@@ -21,7 +21,7 @@ export const projects: Project[] = [
     date: '2026',
     description: 'Multimodal knowledge base for your life',
     links: [
-      { label: 'Website', href: 'https://eidola.me' },
+      { label: 'Site', href: 'https://eidola.me' },
     ],
   },
   {
@@ -29,7 +29,7 @@ export const projects: Project[] = [
     date: '2025',
     description: 'Student-alumni networking platform',
     links: [
-      { label: 'Website', href: 'https://thealumhub.com' },
+      { label: 'Site', href: 'https://thealumhub.com' },
     ],
   },
   {

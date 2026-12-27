@@ -24,47 +24,6 @@
   padding-bottom: 0;
 }
 
-.heroHeader {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 16px;
-}
-
-.themeToggle {
-  flex-shrink: 0;
-  border: 0;
-  padding: 0;
-  /* The headline's capitals start 16.7px below its line top; the moon's own
-     drawing starts 1.5px inside its box. This lines the two tops up. */
-  margin-top: 15.2px;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-  display: inline-flex;
-  transition: color 0.2s ease;
-}
-
-.themeToggle:hover {
-  color: var(--foreground);
-}
-
-.themeToggle:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
-}
-
-.themeToggleIcon {
-  width: 18px;
-  height: 18px;
-}
-
-/* The sun's rays reach 0.75px higher in its box than the moon does. */
-.themeToggleIcon.lightOnly {
-  margin-top: 0.75px;
-}
-
 /* Theme-dependent content: render both variants, let CSS pick one, so nothing
    depends on React state and everything is correct on the first paint.
    display:none also drops the unused variant from the accessibility tree. */
@@ -86,12 +45,10 @@
 }
 
 .heroTitle {
-  flex: 1;
-  font-size: 48px;
-  font-weight: 800;
-  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0 0 16px;
   color: var(--foreground);
-  min-width: 0;
   display: grid;
 }
 
@@ -105,19 +62,85 @@
   visibility: hidden;
 }
 
-.heroSocials {
-  margin: 24px 0 0;
+.heroIntro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* A name in its brand color, with its logo. Never splits across lines. */
+.brand {
+  white-space: nowrap;
+}
+
+.brandLogo {
+  display: inline-block;
+  width: auto;
+  height: 1.1em;
+  /* The artwork runs right to the edge of its box, so without this the browser
+     shaves off the outermost lines. */
+  overflow: visible;
+  /* Uneven on purpose: the word space before the logo and the blank edge of
+     the letter after it already add some room. These make the visible gaps
+     on the two sides equal. */
+  margin: 0 0.23em 0 0.06em;
+  /* Centers the logo on the capital letters. */
+  vertical-align: -0.19em;
+}
+
+/* Only the thin tips of the torch's dish reach its edges, so it sits closer.
+   Its flame makes it top-heavy, so it also sits slightly lower. */
+.caltech .brandLogo {
+  margin: 0 0.21em 0 0;
+  vertical-align: -0.22em;
+}
+
+.caltech {
+  color: #ff6c0c;
+}
+
+.frist {
+  color: #66023c;
+}
+
+/* Frist's burgundy all but disappears on the dark background. */
+:root[data-theme="dark"] .frist {
+  color: #e27bb1;
+}
+
+.socials {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 500;
 }
 
-.heroSocialSeparator {
+.socialSeparator {
   margin: 0 10px;
 }
 
-.heroSocialLink {
+.socialLink,
+.themeToggle {
   text-underline-offset: 3px;
+}
+
+.themeToggle {
+  flex-shrink: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.themeToggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
 }
 
 .section {
@@ -155,7 +178,7 @@
 .entryList {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
 .entryHeader {
@@ -205,7 +228,8 @@
 }
 
 /* Thin, faint underline that brightens along with the text on hover. */
-.heroSocialLink,
+.socialLink,
+.themeToggle,
 .entryLink {
   color: inherit;
   text-decoration: underline;
@@ -214,7 +238,8 @@
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.heroSocialLink:hover,
+.socialLink:hover,
+.themeToggle:hover,
 .entryLink:hover {
   color: var(--foreground);
   text-decoration-color: currentColor;
@@ -257,10 +282,6 @@
    (the Berkeley title and its dates, about 553px) would run out of room
    side by side, a little early to leave space for a desktop scrollbar. */
 @media (max-width: 680px) {
-  .heroHeader {
-    gap: 16px;
-  }
-
   .entryHeader,
   .entryBody {
     flex-direction: column;
@@ -288,8 +309,8 @@
 
 /* "backwards" holds the hidden state through each block's delay; once it
    finishes, the block's normal styles take over. */
-.themeToggle,
-.heroSocials,
+.heroIntro,
+.socials,
 .sectionTitleLarge,
 .entryList > * {
   animation: fadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -299,11 +320,7 @@
   animation-delay: calc(250ms + var(--reveal-section, 0) * 300ms + var(--reveal-entry, 0) * 50ms);
 }
 
-.themeToggle {
-  animation-delay: 100ms;
-}
-
-.heroSocials {
+.heroIntro {
   animation-delay: 180ms;
 }
 
@@ -311,6 +328,7 @@
 .container > :nth-child(3) { --reveal-section: 1; }
 .container > :nth-child(4) { --reveal-section: 2; }
 .container > :nth-child(5) { --reveal-section: 3; }
+.container > :nth-child(6) { --reveal-section: 4; }
 
 /* Position of each entry within its section, after the heading. Entries past
    the sixth share its delay, so a longer list never drags the cascade out. */
@@ -323,8 +341,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* Fade in place, without the rise. */
-  .themeToggle,
-  .heroSocials,
+  .heroIntro,
+  .socials,
   .sectionTitleLarge,
   .entryList > * {
     animation-name: fadeIn;

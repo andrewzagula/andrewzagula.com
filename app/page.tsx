@@ -1,9 +1,9 @@
 'use client';
 
-import { Fragment, useEffect, useState } from 'react';
-import { LuMoon, LuSun } from 'react-icons/lu';
+import { Fragment, useEffect, useState, type MouseEvent } from 'react';
 import { TypeAnimation } from 'react-type-animation';
 import Entry from './Entry';
+import { CaltechLogo, FristLogo } from './logos';
 import styles from './page.module.css';
 import { projects } from './projects';
 
@@ -15,6 +15,11 @@ const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/andrewzagula/' },
   { label: 'X', href: 'https://x.com/andrewzagula' },
 ];
+
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+}
 
 export default function Home() {
   // The inline script in layout.tsx has already resolved the theme onto <html>,
@@ -30,10 +35,7 @@ export default function Home() {
     return stored === 'light' || stored === 'dark';
   });
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-  }, [theme]);
+  useEffect(() => applyTheme(theme), [theme]);
 
   // Keep following the OS until the visitor picks a theme themselves.
   useEffect(() => {
@@ -46,67 +48,77 @@ export default function Home() {
     return () => query.removeEventListener('change', sync);
   }, [choseExplicitly]);
 
-  const toggleTheme = () => {
-    setTheme(currentTheme => {
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      window.localStorage.setItem('theme', nextTheme);
-      return nextTheme;
-    });
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    window.localStorage.setItem('theme', nextTheme);
     setChoseExplicitly(true);
+
+    // Without the reveal, the colors simply cross-fade.
+    if (
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    // Tell the reveal in globals.css where the button is, and how far it is
+    // to the farthest corner of the window.
+    const button = event.currentTarget.getBoundingClientRect();
+    const x = button.left + button.width / 2;
+    const y = button.top + button.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    const { style } = document.documentElement;
+    style.setProperty('--theme-reveal-x', `${x}px`);
+    style.setProperty('--theme-reveal-y', `${y}px`);
+    style.setProperty('--theme-reveal-radius', `${radius}px`);
+
+    // The page has to be in its new colors by the time this callback returns,
+    // so set them directly rather than waiting for React to render.
+    const transition = document.startViewTransition(() => {
+      applyTheme(nextTheme);
+      setTheme(nextTheme);
+    });
+    // Rejects if the browser skips the animation (say, because the window is
+    // being resized). The theme still changes, so there's nothing to do.
+    transition.ready.catch(() => {});
   };
 
   return (
     <main className={styles.main}>
       <div className={styles.container}>
         <section className={styles.heroSection}>
-          <div className={styles.heroHeader}>
-            <h1 className={styles.heroTitle}>
-              {/* Hidden copy of the finished headline. It reserves the exact
-                  height the typewriter will end up needing, including any
-                  wrapping on narrow screens, so the page doesn't shift down
-                  as the text types in. */}
-              <span className={styles.heroTitlePlaceholder} aria-hidden="true">
-                Hey, I&apos;m Andrew
-              </span>
-              <TypeAnimation
-                sequence={["Hey, I'm Andrew", 2000]}
-                wrapper="span"
-                speed={25}
-                cursor={false}
-                repeat={0}
-              />
-            </h1>
-            {/* Both states are rendered and swapped by CSS so the button is
-                already correct on the first paint, before React hydrates. */}
-            <button
-              type="button"
-              className={styles.themeToggle}
-              onClick={toggleTheme}
-              title="Toggle theme"
-            >
-              <LuSun className={`${styles.themeToggleIcon} ${styles.lightOnly}`} aria-hidden="true" />
-              <LuMoon className={`${styles.themeToggleIcon} ${styles.darkOnly}`} aria-hidden="true" />
-              <span className={`${styles.srOnly} ${styles.lightOnly}`}>
-                Current theme: light. Switch to dark mode
-              </span>
-              <span className={`${styles.srOnly} ${styles.darkOnly}`}>
-                Current theme: dark. Switch to light mode
-              </span>
-            </button>
-          </div>
-          <p className={styles.heroSocials}>
-            {socialLinks.map(({ label, href }, index) => (
-              <Fragment key={label}>
-                {index > 0 && <span className={styles.heroSocialSeparator} aria-hidden="true">/</span>}
-                <a
-                  href={href}
-                  className={styles.heroSocialLink}
-                  {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                >
-                  {label}
-                </a>
-              </Fragment>
-            ))}
+          <h1 className={styles.heroTitle}>
+            {/* Hidden copy of the finished headline. It reserves the exact
+                height the typewriter will end up needing, including any
+                wrapping on narrow screens, so the page doesn't shift down
+                as the text types in. */}
+            <span className={styles.heroTitlePlaceholder} aria-hidden="true">
+              Hey, I&apos;m Andrew
+            </span>
+            <TypeAnimation
+              sequence={["Hey, I'm Andrew", 2000]}
+              wrapper="span"
+              speed={25}
+              cursor={false}
+              repeat={0}
+            />
+          </h1>
+          <p className={styles.heroIntro}>
+            I&apos;m a freshman at{' '}
+            <span className={`${styles.brand} ${styles.caltech}`}>
+              <CaltechLogo className={styles.brandLogo} />
+              Caltech
+            </span>{' '}
+            and a member of technical staff at{' '}
+            <span className={`${styles.brand} ${styles.frist}`}>
+              <FristLogo className={styles.brandLogo} />
+              Frist
+            </span>
+            . I&apos;m interested in data infrastructure, post-training, and interpretability.
           </p>
         </section>
 
@@ -119,7 +131,7 @@ export default function Home() {
               date="Jan 2026 – Present"
               description="RL environments and evaluations"
               links={[
-                { label: 'Website', href: 'https://frist.ai' },
+                { label: 'Site', href: 'https://frist.ai' },
               ]}
             />
 
@@ -128,7 +140,7 @@ export default function Home() {
               date="Aug – Oct 2026"
               description="Programmable cancer elimination (YC P26)"
               links={[
-                { label: 'Website', href: 'https://www.finaldose.ai/' },
+                { label: 'Site', href: 'https://www.finaldose.ai/' },
               ]}
             />
 
@@ -137,7 +149,7 @@ export default function Home() {
               date="Jun – Aug 2026"
               description="AI-powered uranium discovery (YC W26)"
               links={[
-                { label: 'Website', href: 'https://terranox.ai/' },
+                { label: 'Site', href: 'https://terranox.ai/' },
               ]}
             />
 
@@ -212,6 +224,31 @@ export default function Home() {
           </div>
         </section>
 
+        <footer className={styles.socials}>
+          <div>
+            {socialLinks.map(({ label, href }, index) => (
+              <Fragment key={label}>
+                {index > 0 && <span className={styles.socialSeparator} aria-hidden="true">/</span>}
+                <a
+                  href={href}
+                  className={styles.socialLink}
+                  {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                >
+                  {label}
+                </a>
+              </Fragment>
+            ))}
+          </div>
+          {/* Named for the theme it switches to. Both names are rendered and
+              swapped by CSS so the button is already correct on the first
+              paint, before React hydrates. */}
+          <button type="button" className={styles.themeToggle} onClick={toggleTheme}>
+            <span className={styles.srOnly}>Switch to </span>
+            <span className={styles.lightOnly}>Dark</span>
+            <span className={styles.darkOnly}>Light</span>
+            <span className={styles.srOnly}> mode</span>
+          </button>
+        </footer>
       </div>
     </main>
   );
