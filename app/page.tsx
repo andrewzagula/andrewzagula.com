@@ -181,7 +181,7 @@ export default function Home() {
             <Entry
               title="California Institute of Technology"
               date="On leave"
-              description="B.S., Computer Science"
+              description="BS, Computer Science"
             />
 
             <Entry
